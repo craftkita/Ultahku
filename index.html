@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulang Tahun ke-26 Fitrah Ramadhani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #38bdf8;
+      --sky-deep: #0284c7;
+      --sky-soft: #e0f2fe;
+      --orange: #f97316;
+      --orange-bright: #fb923c;
+      --orange-soft: #ffedd5;
+      --paper: #f6efe2;
+      --paper-dark: #e6d7be;
+      --ink: #1e293b;
+      --muted: #526071;
+      --wood-light: #b88456;
+      --wood-mid: #936139;
+      --wood-dark: #6b4223;
+      --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(249, 115, 22, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.12), transparent 44%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 88, 52, 0.03) 0px,
+          rgba(120, 88, 52, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, #faf5eb 0%, var(--paper) 48%, #efe3cd 100%);
+    }
+
+    /* Tekstur kertas jadul halus (SVG grain overlay) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 84px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Plakat kayu judul section */
+    .wood-plaque-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .wood-plaque {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 30px;
+      border-radius: 16px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 236, 209, 0.08) 0px,
+          rgba(255, 236, 209, 0.08) 3px,
+          rgba(34, 18, 6, 0.14) 3px,
+          rgba(34, 18, 6, 0.14) 7px
+        ),
+        linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 52%, var(--wood-dark) 100%);
+      border: 2px solid #533118;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 232, 198, 0.35),
+        0 8px 0 #4a2b14,
+        0 14px 24px rgba(45, 26, 10, 0.24);
+      color: #fff8eb;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.3rem, 3.3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 0 rgba(48, 25, 9, 0.85);
+    }
+
+    .wood-plaque::before,
+    .wood-plaque::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: radial-gradient(circle at 30% 30%, #f5e6cc, #7c6d5d 70%, #3d342b);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .wood-plaque::before { left: 10px; }
+    .wood-plaque::after { right: 10px; }
+
+    .section-subtitle {
+      margin-top: 12px;
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* Section & animasi masuk */
+    section.story-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    section.story-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .anim-plaque { opacity: 0; transform: translateY(-22px) scale(0.95); }
+    .anim-card   { opacity: 0; transform: translateY(26px) scale(0.98); }
+    .anim-pigora { opacity: 0; transform: rotate(-3deg) translateY(24px) scale(0.96); }
+    .anim-cutout { opacity: 0; transform: translateY(28px) scale(0.86); }
+    .anim-item   { opacity: 0; transform: translateY(20px); }
+
+    section.story-section.is-visible .anim-plaque {
+      animation: plaqueDrop 0.6s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+    section.story-section.is-visible .anim-card {
+      animation: cardRise 0.62s cubic-bezier(0.22, 1.2, 0.36, 1) var(--d, 0.08s) forwards;
+    }
+    section.story-section.is-visible .anim-pigora {
+      animation: pigoraSettle 0.7s cubic-bezier(0.2, 1.25, 0.35, 1) 0.14s forwards;
+    }
+    section.story-section.is-visible .anim-cutout {
+      animation: cutoutPop 0.65s cubic-bezier(0.25, 1.45, 0.35, 1) 0.28s forwards;
+    }
+    section.story-section.is-visible .anim-item {
+      animation: itemSlide 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) var(--d, 0.1s) forwards;
+    }
+
+    @keyframes plaqueDrop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cardRise {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pigoraSettle {
+      to { opacity: 1; transform: rotate(-1deg) translateY(0) scale(1); }
+    }
+    @keyframes cutoutPop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes itemSlide {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-plaque, .anim-card, .anim-pigora, .anim-cutout, .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* Hero & Countdown simple */
+    .hero-card {
+      background: rgba(255, 252, 246, 0.9);
+      border: 2px solid rgba(2, 132, 199, 0.22);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--sky-deep);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--orange);
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--sky-soft), var(--orange-soft));
+      border: 1.5px solid rgba(249, 115, 22, 0.35);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-bright) 100%);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #c2410c, 0 12px 22px rgba(249, 115, 22, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 #c2410c; }
+
+    .btn-sky {
+      background: linear-gradient(135deg, var(--sky-deep) 0%, var(--sky) 100%);
+      box-shadow: 0 6px 0 #0369a1, 0 12px 22px rgba(2, 132, 199, 0.25);
+    }
+    .btn-sky:active { box-shadow: 0 3px 0 #0369a1; }
+
+    /* Profil Dulu vs Sekarang */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .profile-card {
+      background: rgba(255, 252, 246, 0.92);
+      border-radius: 24px;
+      padding: 22px;
+      border: 2px solid rgba(56, 189, 248, 0.3);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pigora-frame {
+      position: relative;
+      background: linear-gradient(145deg, #d7b28a, #9e6b3b 52%, #6d4421);
+      padding: 12px;
+      border-radius: 18px;
+      box-shadow: inset 0 2px 4px rgba(255, 240, 214, 0.45), 0 10px 20px rgba(68, 39, 15, 0.22);
+    }
+
+    .pigora-inner {
+      background: #fffdf8;
+      padding: 8px;
+      border-radius: 11px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      position: relative;
+    }
+
+    .pigora-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .tape {
+      position: absolute;
+      top: -8px;
+      right: 18px;
+      width: 68px;
+      height: 22px;
+      border-radius: 4px;
+      transform: rotate(7deg);
+      background: rgba(125, 211, 252, 0.72);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .tape.orange {
+      background: rgba(253, 186, 116, 0.8);
+      transform: rotate(-6deg);
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--sky-soft);
+      color: var(--sky-deep);
+    }
+
+    .badge.orange {
+      background: var(--orange-soft);
+      color: #c2410c;
+    }
+
+    .profile-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .upload-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .upload-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px dashed var(--sky-deep);
+      color: var(--sky-deep);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Foto Kenangan (pigora + cutout di bawahnya + satu tombol Lanjut) */
+    .memory-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .memory-pigora {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(145deg, #d7b28a, #9e6b3b 52%, #6d4421);
+      padding: 15px;
+      border-radius: 22px;
+      box-shadow: 0 16px 32px rgba(68, 39, 15, 0.25);
+    }
+
+    .memory-sheet {
+      background: #fffdf8;
+      padding: 14px 14px 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .memory-sheet img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .memory-caption {
+      margin-top: 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .cutout-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cutout-box img {
+      width: 164px;
+      height: 164px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 0 #fff) drop-shadow(0 8px 16px rgba(15, 23, 42, 0.2));
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      padding: 8px;
+    }
+
+    .cutout-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sky-deep);
+      background: var(--sky-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Milestone */
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .milestone-card {
+      background: rgba(255, 252, 246, 0.92);
+      border-left: 6px solid var(--orange);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .milestone-card:nth-child(even) {
+      border-left-color: var(--sky-deep);
+    }
+
+    .milestone-year {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .milestone-card:nth-child(even) .milestone-year {
+      color: var(--sky-deep);
+    }
+
+    .milestone-card p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Amplop Pop-up */
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 18px;
+    }
+
+    .envelope-card {
+      background: linear-gradient(160deg, #fff, var(--sky-soft));
+      border: 2px solid rgba(2, 132, 199, 0.28);
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease;
+    }
+
+    .envelope-card:nth-child(even) {
+      background: linear-gradient(160deg, #fff, var(--orange-soft));
+      border-color: rgba(249, 115, 22, 0.32);
+    }
+
+    .envelope-card:hover { transform: translateY(-6px); }
+
+    .envelope-icon { font-size: 2.3rem; margin-bottom: 10px; }
+    .envelope-title { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; margin-bottom: 6px; }
+    .envelope-hint { font-size: 0.85rem; color: var(--muted); }
+
+    /* Modal Amplop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #fffdf8;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 3px solid var(--orange);
+      animation: popIn 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.86) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-card h3 { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: var(--sky-deep); margin-bottom: 10px; }
+    .modal-card p { color: var(--ink); line-height: 1.7; margin-bottom: 20px; }
+
+    /* Kue Ulang Tahun */
+    .cake-stage {
+      background: rgba(255, 252, 246, 0.92);
+      border-radius: 26px;
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cake-visual {
+      width: 240px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .candles {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .candle {
+      width: 14px;
+      height: 44px;
+      border-radius: 6px 6px 3px 3px;
+      background: repeating-linear-gradient(45deg, var(--sky), var(--sky) 6px, #fff 6px, #fff 12px);
+      position: relative;
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle, #fef08a 15%, var(--orange) 70%);
+      animation: flicker 0.35s infinite alternate;
+    }
+
+    .cake-blown .flame { display: none; }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(0.95); }
+      to { transform: translateX(-50%) scale(1.12); }
+    }
+
+    .tier {
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
+    }
+    .tier-1 { width: 135px; height: 42px; background: var(--orange-bright); }
+    .tier-2 { width: 185px; height: 48px; background: var(--sky); margin-top: -3px; }
+    .tier-3 { width: 230px; height: 54px; background: var(--orange); margin-top: -3px; }
+
+    /* Guestbook tanpa localStorage */
+    .guestbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .guest-form, .guest-list {
+      background: rgba(255, 252, 246, 0.92);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .wish-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--sky-soft);
+      margin-bottom: 12px;
+      border-left: 4px solid var(--orange);
+    }
+
+    .wish-item strong { display: block; color: var(--sky-deep); margin-bottom: 4px; }
+    .wish-item p { font-size: 0.93rem; line-height: 1.55; }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .section-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- 0. Pembuka & Countdown Simple -->
+    <section id="sec-home" class="story-section active is-visible">
+      <div class="hero-card anim-card">
+        <div class="hero-tag">19 Desember 2026 • Level 26</div>
+        <h1 class="hero-title">Selamat Ulang Tahun ke-26, <span>Fitrah Ramadhani</span>!</h1>
+        <p class="hero-desc">
+          Sebuah kartu ulang tahun digital bertema kertas jadul, biru langit, dan oranye hangat—merangkum perjalanan dari masa kecil hingga hari ini.
+        </p>
+        <div class="countdown-pill" id="countdown-text">Memuat hitung mundur 19 Desember 2026...</div>
+        <div>
+          <button class="btn-primary" onclick="goSection('sec-profile')">Buka Cerita</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Fitrah Dulu vs Sekarang -->
+    <section id="sec-profile" class="story-section">
+      <div class="wood-plaque-wrap anim-plaque">
+        <div class="wood-plaque">Fitrah Dulu vs Sekarang</div>
+        <p class="section-subtitle">Dua bab kehidupan dengan bingkai pigora yang sama hangatnya.</p>
+      </div>
+
+      <div class="profile-grid">
+        <article class="profile-card anim-card" style="--d:0.1s">
+          <div class="pigora-frame">
+            <span class="tape"></span>
+            <div class="pigora-inner">
+              <img id="img-dulu" src="1000004721.jpg" alt="Fitrah Dulu 2003" onerror="handleImgFallback(this, ['fitrah-dulu.jpg','1000004685.jpg'])" />
+            </div>
+          </div>
+          <span class="badge">2003 • Ultah ke-3</span>
+          <h3>Fitrah Dulu</h3>
+          <p>Lahir tahun 2000, potret kecil saat tiup lilin ulang tahun ke-3 dengan penuh rasa ingin tahu dan tawa ceria.</p>
+          <div class="chip-row">
+            <span class="chip">Lahir 2000</span>
+            <span class="chip">Ultah ke-3</span>
+            <span class="chip">Sekolah Ceria</span>
+          </div>
+        </article>
+
+        <article class="profile-card anim-card" style="--d:0.22s">
+          <div class="pigora-frame">
+            <span class="tape orange"></span>
+            <div class="pigora-inner">
+              <img id="img-sekarang" src="1000004713.jpg" alt="Fitrah Sekarang 2026" onerror="handleImgFallback(this, ['fitrah-sekarang.jpg'])" />
+            </div>
+          </div>
+          <span class="badge orange">2026 • Usia 26</span>
+          <h3>Fitrah Sekarang</h3>
+          <p>Terus melangkah, berkarya, dan menata masa depan dengan lebih matang bersama kamera dan semangat baru.</p>
+          <div class="chip-row">
+            <span class="chip">Level 26</span>
+            <span class="chip">Karya &amp; Usaha</span>
+            <span class="chip">Siap Melaju</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="upload-row">
+        <label class="upload-btn">
+          Ganti Foto Dulu (Lokal)
+          <input type="file" accept="image/*" hidden onchange="previewLocalFile(event, 'img-dulu')" />
+        </label>
+        <label class="upload-btn">
+          Ganti Foto Sekarang (Lokal)
+          <input type="file" accept="image/*" hidden onchange="previewLocalFile(event, 'img-sekarang')" />
+        </label>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn-primary btn-sky" onclick="goSection('sec-memory')">Ke Foto Kenangan</button>
+      </div>
+    </section>
+
+    <!-- 2. Foto Kenangan (satu-satunya section dengan tombol Lanjut) -->
+    <section id="sec-memory" class="story-section">
+      <div class="wood-plaque-wrap anim-plaque">
+        <div class="wood-plaque">Foto Kenangan</div>
+        <p class="section-subtitle">Potret Fitrah Kecil (Dulu) dan Lilin Ulang Tahun ke-26 (Sekarang).</p>
+      </div>
+
+      <div class="memory-stage">
+        <div class="memory-pigora anim-pigora">
+          <div class="memory-sheet">
+            <img id="img-memory" src="1000004685.jpg" alt="Foto Kenangan Fitrah" onerror="handleImgFallback(this, ['1000004721.jpg'])" />
+            <div class="memory-caption">Potret Fitrah Kecil (Dulu) dan Lilin Ulang Tahun ke-26 (Sekarang)</div>
+          </div>
+        </div>
+
+        <div class="cutout-box anim-cutout">
+          <img id="img-cutout" src="1000004684.png" alt="Cutout Fitrah" onerror="handleImgFallback(this, ['1000004713.jpg'])" />
+          <span class="cutout-label">Cieee udah 26 tahun!</span>
+        </div>
+
+        <button class="btn-primary" onclick="goSection('sec-milestone')">Lanjut →</button>
+      </div>
+    </section>
+
+    <!-- 3. Milestone -->
+    <section id="sec-milestone" class="story-section">
+      <div class="wood-plaque-wrap anim-plaque">
+        <div class="wood-plaque">Milestone Perjalanan</div>
+        <p class="section-subtitle">Jejak langkah yang membentuk cerita sampai usia 26.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="milestone-card anim-item" style="--d:0.08s">
+          <div class="milestone-year">2000 • Awal Lahir</div>
+          <p>Lahir ke dunia pada 19 Desember 2000—awal dari segala cerita hangat keluarga.</p>
+        </div>
+        <div class="milestone-card anim-item" style="--d:0.18s">
+          <div class="milestone-year">Masa Sekolah</div>
+          <p>Dihabiskan dengan ceria, penuh tawa, rasa ingin tahu, dan pertemanan yang membekas.</p>
+        </div>
+        <div class="milestone-card anim-item" style="--d:0.28s">
+          <div class="milestone-year">2019 • Mulai Bekerja</div>
+          <p>Mulai bekerja dan belajar mandiri, menguji konsistensi serta tanggung jawab di dunia nyata.</p>
+        </div>
+        <div class="milestone-card anim-item" style="--d:0.38s">
+          <div class="milestone-year">2026 – Selamanya</div>
+          <p>Semoga selalu sukses, sehat, lapang rezekinya, dan dikelilingi hal-hal baik.</p>
+        </div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn-primary btn-sky" onclick="goSection('sec-envelopes')">Buka Amplop</button>
+      </div>
+    </section>
+
+    <!-- 4. Amplop & Rezeki + Karya -->
+    <section id="sec-envelopes" class="story-section">
+      <div class="wood-plaque-wrap anim-plaque">
+        <div class="wood-plaque">Amplop &amp; Rezeki + Karya</div>
+        <p class="section-subtitle">Klik salah satu amplop untuk membuka pesannya dalam pop-up.</p>
+      </div>
+
+      <div class="envelope-grid">
+        <div class="envelope-card anim-card" style="--d:0.08s" onclick="openEnvelope(0)">
+          <div class="envelope-icon">✉️</div>
+          <div class="envelope-title">Amplop #1 • Doa</div>
+          <div class="envelope-hint">Ketuk untuk membuka</div>
+        </div>
+        <div class="envelope-card anim-card" style="--d:0.16s" onclick="openEnvelope(1)">
+          <div class="envelope-icon">🌱</div>
+          <div class="envelope-title">Rezeki &amp; Karya</div>
+          <div class="envelope-hint">Craftkita &amp; langkah usaha</div>
+        </div>
+        <div class="envelope-card anim-card" style="--d:0.24s" onclick="openEnvelope(2)">
+          <div class="envelope-icon">🧭</div>
+          <div class="envelope-title">Amplop #3 • Fokus</div>
+          <div class="envelope-hint">Ketuk untuk membuka</div>
+        </div>
+        <div class="envelope-card anim-card" style="--d:0.32s" onclick="openEnvelope(3)">
+          <div class="envelope-icon">🌤️</div>
+          <div class="envelope-title">Amplop #4 • Syukur</div>
+          <div class="envelope-hint">Ketuk untuk membuka</div>
+        </div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn-primary" onclick="goSection('sec-cake')">Ke Kue Ulang Tahun</button>
+      </div>
+    </section>
+
+    <!-- 5. Kue Ulang Tahun -->
+    <section id="sec-cake" class="story-section">
+      <div class="wood-plaque-wrap anim-plaque">
+        <div class="wood-plaque">Kue Ulang Tahun</div>
+        <p class="section-subtitle">Buat harapan terbaik lalu tiup lilinnya.</p>
+      </div>
+
+      <div class="cake-stage anim-card">
+        <div class="cake-visual" id="cake-visual">
+          <div class="candles">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+          <div class="tier tier-1"></div>
+          <div class="tier tier-2"></div>
+          <div class="tier tier-3"></div>
+        </div>
+        <button class="btn-primary" id="blow-btn" onclick="toggleCandle()">Tiup Lilin</button>
+        <p class="status-note" id="cake-status">Lilin sedang menyala. Klik tombol untuk meniupnya.</p>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn-primary btn-sky" onclick="goSection('sec-guestbook')">Tulis Ucapan</button>
+      </div>
+    </section>
+
+    <!-- 6. Guestbook (tanpa localStorage, siap webhook cloud) -->
+    <section id="sec-guestbook" class="story-section">
+      <div class="wood-plaque-wrap anim-plaque">
+        <div class="wood-plaque">Buku Tamu &amp; Doa</div>
+        <p class="section-subtitle">Tinggalkan nama dan doa terbaik untuk Fitrah.</p>
+      </div>
+
+      <div class="guestbook-grid">
+        <form class="guest-form anim-card" onsubmit="submitWish(event)">
+          <div class="field">
+            <label for="wish-name">Nama</label>
+            <input id="wish-name" type="text" required placeholder="Contoh: Teman Seprofesi" />
+          </div>
+          <div class="field">
+            <label for="wish-msg">Doa &amp; Ucapan</label>
+            <textarea id="wish-msg" rows="4" required placeholder="Tulis doa terbaikmu..."></textarea>
+          </div>
+          <button class="btn-primary" type="submit">Kirim Ucapan</button>
+          <p class="status-note" id="wish-status">Mode siap-cloud (tanpa localStorage). Isi GUESTBOOK_WEBHOOK_URL di skrip untuk menyimpan ke server.</p>
+        </form>
+
+        <div class="guest-list anim-card" style="--d:0.15s" id="wish-list">
+          <div class="wish-item">
+            <strong>Fitrah • Catatan Awal</strong>
+            <p>Semoga usaha Craftkita makin lancar, sehat selalu, dan semua rencana di usia 26 dimudahkan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Pop-up Amplop -->
+  <div class="modal-backdrop" id="envelope-modal" onclick="closeEnvelope(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="modal-title">Judul Amplop</h3>
+      <p id="modal-body">Isi pesan</p>
+      <button class="btn-primary btn-sky" onclick="closeEnvelope()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // Opsional: isi URL Google Apps Script / Webhook untuk menyimpan guestbook ke cloud tanpa localStorage
+    const GUESTBOOK_WEBHOOK_URL = "";
+
+    const ENVELOPES = [
+      {
+        title: "Amplop #1 • Doa",
+        body: "Semoga di usia ke-26 ini selalu diberi kesehatan, ketenangan pikiran, dan langkah yang tepat di setiap keputusan."
+      },
+      {
+        title: "Rezeki & Karya",
+        body: "Semoga pintu rezeki makin terbuka lebar, berkah, dan selalu cukup di setiap langkah. Semoga usaha Craftkita yang dijalani semakin lancar, laris manis, banyak repeat order, dan terus bertumbuh di usia 26 ini."
+      },
+      {
+        title: "Amplop #3 • Fokus",
+        body: "Tidak perlu terburu-buru membandingkan garis waktu orang lain. Pertahankan ritme yang sehat dan terus selesaikan apa yang sudah dimulai."
+      },
+      {
+        title: "Amplop #4 • Syukur",
+        body: "Terima kasih sudah bertahan sejauh ini. Semoga setiap lelah terbayar dengan cerita yang layak dirayakan."
+      }
+    ];
+
+    function goSection(id) {
+      document.querySelectorAll("section.story-section").forEach((sec) => {
+        sec.classList.remove("active", "is-visible");
+      });
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.classList.add("active");
+      void target.offsetWidth;
+      target.classList.add("is-visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleImgFallback(img, candidates) {
+      const idx = Number(img.dataset.fbIdx || 0);
+      if (idx < candidates.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = candidates[idx];
+      } else {
+        img.style.opacity = "0.25";
+      }
+    }
+
+    function previewLocalFile(event, targetId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById(targetId);
+        if (img) {
+          img.style.opacity = "1";
+          img.src = reader.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openEnvelope(index) {
+      const data = ENVELOPES[index];
+      if (!data) return;
+      document.getElementById("modal-title").textContent = data.title;
+      document.getElementById("modal-body").textContent = data.body;
+      document.getElementById("envelope-modal").classList.add("open");
+    }
+
+    function closeEnvelope() {
+      document.getElementById("envelope-modal").classList.remove("open");
+    }
+
+    let candleBlown = false;
+    function toggleCandle() {
+      candleBlown = !candleBlown;
+      const cake = document.getElementById("cake-visual");
+      const btn = document.getElementById("blow-btn");
+      const status = document.getElementById("cake-status");
+      cake.classList.toggle("cake-blown", candleBlown);
+      btn.textContent = candleBlown ? "Nyalakan Lagi" : "Tiup Lilin";
+      status.textContent = candleBlown
+        ? "Huuu! Lilin sudah padam—semoga semua harapan terkabul."
+        : "Lilin sedang menyala. Klik tombol untuk meniupnya.";
+    }
+
+    async function submitWish(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("wish-name");
+      const msgInput = document.getElementById("wish-msg");
+      const status = document.getElementById("wish-status");
+      const list = document.getElementById("wish-list");
+
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      const item = document.createElement("div");
+      item.className = "wish-item";
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      const p = document.createElement("p");
+      p.textContent = message;
+      item.append(strong, p);
+      list.prepend(item);
+
+      if (GUESTBOOK_WEBHOOK_URL) {
+        try {
+          const res = await fetch(GUESTBOOK_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, message, timestamp: new Date().toISOString() })
+          });
+          status.textContent = res.ok
+            ? "Ucapan terkirim ke server cloud."
+            : "Tampil di layar; respons server belum OK.";
+        } catch {
+          status.textContent = "Tampil di layar; gagal menghubungi webhook.";
+        }
+      } else {
+        status.textContent = "Ucapan tampil di sesi ini (tanpa localStorage).";
+      }
+
+      nameInput.value = "";
+      msgInput.value = "";
+    }
+
+    function updateCountdown() {
+      const target = new Date("2026-12-19T00:00:00+07:00").getTime();
+      const now = Date.now();
+      const diff = target - now;
+      const el = document.getElementById("countdown-text");
+      if (!el) return;
+
+      if (diff <= 0) {
+        el.textContent = "Hari ini 19 Desember 2026 — Selamat Ulang Tahun ke-26!";
+        return;
+      }
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      el.textContent = `Menuju 19 Desember 2026: ${days}h ${hours}j ${mins}m ${secs}d`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
+
